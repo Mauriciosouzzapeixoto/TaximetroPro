@@ -1,0 +1,119 @@
+/* Estilo Baseado no CurriculumGen */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --light-bg: #f8fafc;
+    --dark-bg: #1e293b;
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    --transition: all 0.2s ease-in-out;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: var(--gray-800);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--white);
+}
+
+.header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.form-section, .preview-section {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.curriculo-form, .curriculo-preview { padding: 30px; }
+
+.preview-header {
+    padding: 20px 30px;
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.form-group { margin-bottom: 20px; }
+.form-label { display: block; font-weight: 600; margin-bottom: 8px; }
+.form-input {
+    width: 100%; padding: 12px;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--border-radius);
+}
+
+.form-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+.btn {
+    padding: 12px 20px; border: none; border-radius: var(--border-radius);
+    font-weight: 600; cursor: pointer; transition: var(--transition);
+}
+
+.btn-primary { background: var(--primary-color); color: white; }
+.btn-secondary { background: var(--gray-100); color: var(--gray-700); }
+.btn-outline { border: 2px solid var(--gray-200); background: transparent; }
+
+.curriculo-header { text-align: center; margin-bottom: 20px; }
+.curriculo-nome { font-size: 2.5rem; font-weight: 800; }
+.curriculo-profissao { color: var(--primary-color); font-weight: 600; letter-spacing: 1px; }
+
+.pcd-info {
+    background: #fef3c7; padding: 15px; border-radius: var(--border-radius);
+    border-left: 4px solid var(--warning-color);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: flex; justify-content: center; align-items: center; z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+@media (max-width: 900px) {
+    .main-content { grid-template-columns: 1fr; }
+}
+
+@media print {
+    .header, .form-section, .btn-fechar { display: none !important; }
+    body { background: white; }
+    .modal-overlay { position: relative; background: white; }
+}

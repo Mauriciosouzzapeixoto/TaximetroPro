@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaxímetroPro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-stopwatch"></i> TaxímetroPro</h1>
+            <p>Controle profissional de tempo e precificação para seus serviços.</p>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <div class="curriculo-form">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-file-signature"></i> Título do Serviço</label>
+                        <input type="text" id="titulo" class="form-input" placeholder="Ex: Consultoria de TI">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-dollar-sign"></i> Taxa por Hora (R$)</label>
+                        <input type="number" id="taxa" class="form-input" value="60.00" step="0.01">
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="iniciar" class="btn btn-primary"><i class="fas fa-play"></i> Iniciar</button>
+                        <button id="pausar" class="btn btn-secondary" disabled><i class="fas fa-pause"></i> Pausar</button>
+                        <button id="parar" class="btn btn-danger" style="background: var(--danger-color); color:white;" disabled>
+                            <i class="fas fa-stop"></i> Encerrar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="preview-section">
+                <div class="preview-header">
+                    <h2><i class="fas fa-eye"></i> Monitoramento</h2>
+                </div>
+                
+                <div class="curriculo-preview">
+                    <div class="curriculo-content">
+                        <div class="curriculo-header" style="background: var(--gray-50); padding: 30px; border-radius: 12px;">
+                            <div class="curriculo-profissao">VALOR ACUMULADO</div>
+                            <div class="curriculo-nome" style="color: var(--success-color)">R$ <span id="valorTotal">0.00</span></div>
+                            <div class="curriculo-contato" style="font-size: 2rem; font-family: monospace; font-weight: bold;">
+                                <span id="cronometro">00:00:00</span>
+                            </div>
+                        </div>
+
+                        <div class="curriculo-section" style="margin-top: 20px;">
+                            <h3><i class="fas fa-info-circle"></i> Status da Sessão</h3>
+                            <div id="statusServico" class="placeholder">
+                                <i class="fas fa-clock"></i> Aguardando início...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="modalRecibo" class="modal-overlay" style="display: none;">
+            <div class="form-section" style="width: 100%; max-width: 400px; animation: fadeIn 0.3s ease;">
+                <div class="preview-header" style="background: var(--primary-color); color: white;">
+                    <h2 style="color: white;"><i class="fas fa-receipt"></i> Recibo de Serviço</h2>
+                </div>
+                <div class="curriculo-form">
+                    <div class="curriculo-section">
+                        <p style="display: flex; justify-content: space-between;"><strong>Serviço:</strong> <span id="reciboTitulo"></span></p>
+                        <p style="display: flex; justify-content: space-between;"><strong>Duração:</strong> <span id="reciboTempo"></span></p>
+                        <p style="display: flex; justify-content: space-between;"><strong>Taxa/h:</strong> R$ <span id="reciboTaxa"></span></p>
+                    </div>
+                    <div class="pcd-info" style="text-align: center; margin-top: 15px;">
+                        <small>TOTAL A PAGAR</small>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--gray-900);">
+                            R$ <span id="reciboValorFinal">0.00</span>
+                        </div>
+                    </div>
+                    <div class="form-actions" style="flex-direction: column;">
+                        <button onclick="window.print()" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-print"></i> Imprimir / PDF
+                        </button>
+                        <button onclick="location.reload()" class="btn btn-outline" style="width: 100%;">
+                            Nova Sessão
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
